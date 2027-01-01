@@ -46,7 +46,7 @@ jobs:
                "const SYMS = [['BIST 100', 'BIST:XU100'], ['BIST 30', 'BIST:XU030'], ['Dolar/TL', 'FX_IDC:USDTRY'], ['Euro/TL', 'FX_IDC:EURTRY'], ['Bitcoin', 'BITSTAMP:BTCUSD'], ['Ethereum', 'BITSTAMP:ETHUSD'], ['Altın', 'TVC:GOLD'], ['Petrol', 'TVC:USOIL']];"),
               ("const INDIA = [['NIFTY 50', 'NSE:NIFTY'], ['Bank Nifty', 'NSE:BANKNIFTY'], ['Reliance', 'NSE:RELIANCE'], ['TCS', 'NSE:TCS'], ['HDFC Bank', 'NSE:HDFCBANK']];",
                "const INDIA = [['BIST 100', 'BIST:XU100'], ['BIST 30', 'BIST:XU030'], ['THY', 'BIST:THYAO'], ['ASELSAN', 'BIST:ASELS'], ['Tüpraş', 'BIST:TUPRS']];"),
-              ('Indian stocks (NSE/BSE) can\\'t be shown inside other apps.',
+              ("Indian stocks (NSE/BSE) can\\'t be shown inside other apps.",
                'Türkiye hisselerini TradingView üzerinden açabilirsin.'),
               ("'&locale=in&hidesidetoolbar=1", "'&locale=tr&hidesidetoolbar=1"),
               ("locale: 'en'", "locale: 'tr'"),
