@@ -1,0 +1,88 @@
+
+name: SK Vision Türkiye Sürümü
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  turkiye:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Türkiye ayarlarını uygula
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+
+          changes = [
+              ('<html lang="en">', '<html lang="tr">'),
+              ('Your iPhone as a mini mixed-reality headset. Camera passthrough, hand tracking, floating screens, 3D objects and games, all in the browser.',
+               'Telefonunu veya tabletini karma gerçeklik deneyimine dönüştür. Kamera görüntüsü, el takibi, havada duran ekranlar, 3D nesneler ve oyunlar.'),
+              ('Open this in Safari and allow camera, motion and location (for weather)',
+               'Bu sayfayı tarayıcıda aç ve kamera, hareket ve konum izinlerini ver.'),
+              ('Hold the phone in one hand, keep your other hand in front of the back camera',
+               'Cihazı bir elinde tut, diğer elini arka kameranın önünde göster.'),
+              ('Good light makes hand tracking much better',
+               'İyi ışık el takibini daha başarılı yapar.'),
+              ('Open in Safari', 'Tarayıcıda aç'),
+              ('https://en.m.wikipedia.org/wiki/Virtual_reality',
+               'https://tr.wikipedia.org/wiki/Sanal_gerçeklik'),
+              ('https://maps.google.com/maps?q=Coimbatore&output=embed',
+               'https://maps.google.com/maps?q=Mersin&output=embed'),
+              ('https://www.openstreetmap.org/export/embed.html?bbox=76.90,10.98,77.02,11.06&layer=mapnik',
+               'https://www.openstreetmap.org/export/embed.html?bbox=34.45,36.70,34.75,36.90&layer=mapnik'),
+              ("['Top 50 India', '37i9dQZEVXbLZ52XmnySJg']",
+               "['Türkiye Top 50', '37i9dQZEVXbObFQZ3JLzj3']"),
+              ("const SYMS = [['Apple', 'NASDAQ:AAPL'], ['Nvidia', 'NASDAQ:NVDA'], ['Tesla', 'NASDAQ:TSLA'], ['Bitcoin', 'BITSTAMP:BTCUSD'], ['Ethereum', 'BITSTAMP:ETHUSD'], ['USD/INR', 'FX_IDC:USDINR'], ['Gold', 'TVC:GOLD'], ['Crude oil', 'TVC:USOIL']];",
+               "const SYMS = [['BIST 100', 'BIST:XU100'], ['BIST 30', 'BIST:XU030'], ['Dolar/TL', 'FX_IDC:USDTRY'], ['Euro/TL', 'FX_IDC:EURTRY'], ['Bitcoin', 'BITSTAMP:BTCUSD'], ['Ethereum', 'BITSTAMP:ETHUSD'], ['Altın', 'TVC:GOLD'], ['Petrol', 'TVC:USOIL']];"),
+              ("const INDIA = [['NIFTY 50', 'NSE:NIFTY'], ['Bank Nifty', 'NSE:BANKNIFTY'], ['Reliance', 'NSE:RELIANCE'], ['TCS', 'NSE:TCS'], ['HDFC Bank', 'NSE:HDFCBANK']];",
+               "const INDIA = [['BIST 100', 'BIST:XU100'], ['BIST 30', 'BIST:XU030'], ['THY', 'BIST:THYAO'], ['ASELSAN', 'BIST:ASELS'], ['Tüpraş', 'BIST:TUPRS']];"),
+              ('Indian stocks (NSE/BSE) can\\'t be shown inside other apps.',
+               'Türkiye hisselerini TradingView üzerinden açabilirsin.'),
+              ("'&locale=in&hidesidetoolbar=1", "'&locale=tr&hidesidetoolbar=1"),
+              ("locale: 'en'", "locale: 'tr'"),
+              ("?locale=en#", "?locale=tr#"),
+              ("'https://en.m.wikipedia.org/w/index.php?search='",
+               "'https://tr.wikipedia.org/w/index.php?search='"),
+              ("let lat = 11.0168, lon = 76.9558, name = 'Coimbatore';",
+               "let lat = 36.8121, lon = 34.6415, name = 'Mersin';"),
+              ("c === 0 ? ['☀️', 'Clear'] : c <= 2 ? ['⛅', 'Partly cloudy'] : c === 3 ? ['☁️', 'Cloudy'] : c <= 48 ? ['🌫️', 'Fog'] :",
+               "c === 0 ? ['☀️', 'Açık'] : c <= 2 ? ['⛅', 'Parçalı bulutlu'] : c === 3 ? ['☁️', 'Bulutlu'] : c <= 48 ? ['🌫️', 'Sisli'] :"),
+              ("c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['❄️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : ['⛈️', 'Thunderstorm'];",
+               "c <= 57 ? ['🌦️', 'Çisenti'] : c <= 67 ? ['🌧️', 'Yağmurlu'] : c <= 77 ? ['❄️', 'Karlı'] : c <= 82 ? ['🌦️', 'Sağanak'] : ['⛈️', 'Gök gürültülü'];"),
+              ("d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})",
+               "d.toLocaleTimeString('tr-TR', {timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit'})"),
+              ("d.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'short'})",
+               "d.toLocaleDateString('tr-TR', {timeZone: 'Europe/Istanbul', weekday: 'long', day: 'numeric', month: 'short'})"),
+          ]
+
+          for old, new in changes:
+              if old not in s:
+                  print("Bulunamayan ifade:", old[:90])
+              else:
+                  s = s.replace(old, new)
+
+          p.write_text(s, encoding="utf-8")
+          print("Türkiye uyarlaması tamamlandı.")
+          PY
+
+      - name: Değişiklikleri kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Değişiklik bulunamadı."
+          else
+            git commit -m "SK Vision Türkiye uyarlaması"
+            git push
+          fi
